@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 3 — Stories & Characters</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1923;
+    --bg2: #162230;
+    --card: #1A2B3C;
+    --card2: #1F3347;
+    --gold: #D4A843;
+    --gold-dim: rgba(212,168,67,0.15);
+    --gold-line: rgba(212,168,67,0.25);
+    --blue: #4A9EBF;
+    --blue-dim: rgba(74,158,191,0.12);
+    --red: #C0533A;
+    --red-dim: rgba(192,83,58,0.12);
+    --green: #4A9E7A;
+    --green-dim: rgba(74,158,122,0.12);
+    --purple: #8A6DB5;
+    --purple-dim: rgba(138,109,181,0.12);
+    --text: #D8CDBC;
+    --text-dim: #7A8A96;
+    --text-bright: #EDE5D4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,25,35,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-line);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 0;
+  }
+
+  .tab-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 1px;
+    padding-right: 32px;
+    border-right: 1px solid var(--gold-line);
+    margin-right: 24px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 20px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover:not(.active) { color: var(--text-bright); }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .class-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 24px 100px;
+  }
+
+  .class-header { margin-bottom: 52px; }
+
+  .class-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-line);
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+
+  .meta-time { font-size: 11px; letter-spacing: 1px; color: var(--text-dim); }
+
+  .class-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--text-bright);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .class-header h1 em { font-style: italic; color: var(--gold); }
+
+  .class-intro {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 620px;
+    border-left: 2px solid var(--gold-line);
+    padding-left: 20px;
+  }
+
+  .section { margin-bottom: 44px; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.gold { background: var(--gold-dim); }
+  .section-icon.blue { background: var(--blue-dim); }
+  .section-icon.red { background: var(--red-dim); }
+  .section-icon.green { background: var(--green-dim); }
+  .section-icon.purple { background: var(--purple-dim); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text-bright);
+    line-height: 1.2;
+  }
+
+  .section-duration { font-size: 11px; letter-spacing: 1px; color: var(--text-dim); margin-top: 2px; }
+
+  .teacher-note {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-line);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .teacher-note strong {
+    color: var(--gold);
+    font-weight: 600;
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .conv-block {
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .conv-speaker {
+    padding: 10px 18px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .conv-speaker.teacher {
+    background: rgba(74,158,191,0.1);
+    color: var(--blue);
+    border-bottom: 1px solid rgba(74,158,191,0.15);
+  }
+
+  .conv-speaker.student {
+    background: rgba(74,158,122,0.08);
+    color: var(--green);
+    border-bottom: 1px solid rgba(74,158,122,0.12);
+  }
+
+  .conv-speaker.teacher::before { content: '🎙'; font-size: 12px; }
+  .conv-speaker.student::before { content: '💬'; font-size: 12px; }
+
+  .conv-text {
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  .conv-text em { color: var(--text-dim); font-style: italic; font-size: 13px; }
+
+  .followup-box {
+    background: var(--card2);
+    border: 1px solid rgba(138,109,181,0.2);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-top: 8px;
+  }
+
+  .followup-box .fq-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .followup-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .followup-box ul li {
+    font-size: 13.5px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .followup-box ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--purple);
+    font-size: 12px;
+  }
+
+  .vocab-box {
+    background: var(--card);
+    border: 1px solid rgba(212,168,67,0.15);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+
+  .vocab-box .v-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-item {
+    background: var(--gold-dim);
+    border-radius: 4px;
+    padding: 10px 14px;
+  }
+
+  .vocab-word { font-size: 14px; font-weight: 600; color: var(--text-bright); display: block; margin-bottom: 3px; }
+  .vocab-def { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
+
+  .time-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .time-seg {
+    flex: 1;
+    min-width: 80px;
+    background: var(--card);
+    border-radius: 4px;
+    padding: 10px 12px;
+    border-top: 3px solid transparent;
+    font-size: 11px;
+  }
+
+  .time-seg.gold { border-top-color: var(--gold); }
+  .time-seg.blue { border-top-color: var(--blue); }
+  .time-seg.green { border-top-color: var(--green); }
+  .time-seg.purple { border-top-color: var(--purple); }
+  .time-seg.red { border-top-color: var(--red); }
+
+  .time-seg-label { color: var(--text-dim); display: block; margin-bottom: 2px; font-size: 10px; letter-spacing: 1px; }
+  .time-seg-name { color: var(--text-bright); font-weight: 500; font-size: 12px; }
+  .time-seg-min { color: var(--text-dim); font-size: 10px; margin-top: 2px; }
+
+  .closing-card {
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-line);
+    border-radius: 8px;
+    padding: 24px 28px;
+    text-align: center;
+  }
+
+  .closing-card p { font-size: 14px; color: var(--text); line-height: 1.8; }
+  .closing-card strong { color: var(--gold); }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    margin: 36px 0;
+  }
+
+  /* Story card — special for class 3 */
+  .story-card {
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 20px 22px;
+    margin-bottom: 12px;
+  }
+
+  .story-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .story-card-theme {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+
+  .story-card-body {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* Park card — special for class 4 */
+  .park-card {
+    background: var(--card);
+    border-radius: 8px;
+    border-left: 3px solid var(--blue);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+
+  .park-card.magic { border-left-color: var(--gold); }
+  .park-card.epcot { border-left-color: var(--blue); }
+  .park-card.hollywood { border-left-color: var(--red); }
+  .park-card.animal { border-left-color: var(--green); }
+
+  .park-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-bright);
+    margin-bottom: 4px;
+  }
+
+  .park-essence {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+
+  .park-body { font-size: 13.5px; color: var(--text); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+  <button class="tab-btn" onclick="showPage('class4', this)">Week 4 — The Parks</button>
+</div>
+
+<!-- ============================================================ CLASS 3 ============================================================ -->
+<div id="class3" style="display:block">
+  <div class="class-wrap">
+
+    <div class="class-header">
+      <div class="class-meta">
+<body>
+<div id="class3" style="display:block">
+  <div class="class-wrap">
+
+    <div class="class-header">
+      <div class="class-meta">
+        <span class="meta-tag">Week 3 · Class 3</span>
+        <span class="meta-time">60 minutes · Private · Conversation</span>
+      </div>
+      <h1>Disney's Iconic Stories —<br><em>Why They Stay With Us</em></h1>
+      <p class="class-intro">
+        The student has been thinking since last week about one Disney film or character that means something to them. This class builds entirely around that. The content is the student's own connection to Disney storytelling — not a list of films to memorize. The goal is to understand why these stories are so powerful, and what that means for the guest experience.
+      </p>
+    </div>
+
+    <div class="time-bar">
+      <div class="time-seg gold">
+        <span class="time-seg-label">Opening</span>
+        <span class="time-seg-name">Their Story</span>
+        <span class="time-seg-min">~15 min</span>
+      </div>
+      <div class="time-seg blue">
+        <span class="time-seg-label">Part 1</span>
+        <span class="time-seg-name">Why Stories Work</span>
+        <span class="time-seg-min">~15 min</span>
+      </div>
+      <div class="time-seg green">
+        <span class="time-seg-label">Part 2</span>
+        <span class="time-seg-name">Disney's Themes</span>
+        <span class="time-seg-min">~15 min</span>
+      </div>
+      <div class="time-seg purple">
+        <span class="time-seg-label">Closing</span>
+        <span class="time-seg-name">The Guest Connection</span>
+        <span class="time-seg-min">~15 min</span>
+      </div>
+    </div>
+
+    <!-- OPENING -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon gold">✦</div>
+        <div class="section-info">
+          <div class="section-title">Opening — Their Film, Their Reason</div>
+          <div class="section-duration">~15 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        This whole opening belongs to the student. You asked them to prepare something personal — honor that by giving it real space. Don't rush to your content. Let them talk, dig, explore. The best version of this class happens when the student does most of the talking in this first section.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Last week I asked you to think about a Disney film or character that means something to you — and really sit with why. So let's start right there. What did you pick, and what came up for you when you thought about it?
+        </div>
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker student">Student</div>
+        <div class="conv-text">
+          <em>[Student shares their choice — give them full space, listen without interrupting]</em>
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Go as deep as the student allows</span>
+        <ul>
+          <li>When did you first see it? Do you remember the moment — where you were, who you were with?</li>
+          <li>Is it the same film now as it was when you first watched it, or does it mean something different to you at this point in your life?</li>
+          <li>If you had to pick one scene — just one — that captures why you love it, which one would it be? What happens in that scene that gets you?</li>
+          <li>What do you think the film is really about? Not the plot — but underneath all of it, what is it saying?</li>
+        </ul>
+      </div>
+
+      <div class="teacher-note" style="margin-top:16px;">
+        <strong>Bridge into Part 1</strong>
+        After the student has explored their film fully, use this: "What I find interesting is that you just described something really personal — your life, your feelings, your memories. But you got all of that from an animated movie made by a corporation. How does that happen? Why do Disney stories get inside us like that?"
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 1 -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon blue">①</div>
+        <div class="section-info">
+          <div class="section-title">Part 1 — Why Stories Work on Us</div>
+          <div class="section-duration">~15 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        This is a philosophical conversation, not a content delivery. You're exploring together why storytelling is so powerful. Keep referring back to the student's film as the example — it makes everything concrete and personal.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          There's a reason Disney stories work on almost everyone — kids and adults, different cultures, different languages. And I don't think it's magic. I think it's very intentional craft.<br><br>
+          Disney stories almost always follow the same emotional structure: someone wants something deeply, something gets in the way, they have to change or grow to overcome it, and in the end they become more themselves than they were at the beginning. That's not a Disney formula — that's the oldest human story there is. It's every myth, every fairy tale, every religion, every great novel. Disney just found a way to package it in 90 minutes with music.
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Explore this idea together</span>
+        <ul>
+          <li>Does that structure match the film you chose? What does the main character want, and what gets in the way?</li>
+          <li>Why do you think that particular structure — wanting something, struggling, growing — connects to everyone? What is it about that journey that we all recognize?</li>
+          <li>Do you think Disney films work differently on children than on adults? Do you think children and adults are moved by the same things?</li>
+        </ul>
+      </div>
+
+      <div class="conv-block" style="margin-top:16px;">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          And then there's the music. Disney understood very early that music bypasses your thinking brain and goes straight to your feelings. A good Disney song doesn't just accompany a scene — it tells you what to feel before you even realize you're feeling it. There's a reason you probably still remember the words to songs you heard once as a child.
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Go there</span>
+        <ul>
+          <li>Is there a Disney song that still does something to you — even now? What happens in your body when you hear it?</li>
+          <li>Do you think music at Disney World — in the parks, in the rides — does the same thing? Why do they never turn it off?</li>
+          <li>If you had to describe the emotional job of music in Disney stories, how would you put it?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 2 -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon green">②</div>
+        <div class="section-info">
+          <div class="section-title">Part 2 — The Big Themes Disney Returns To</div>
+          <div class="section-duration">~15 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        Use these story cards as conversation starters — pick 2 or 3 that feel most relevant to the student's film or to themes that have come up in previous classes. Don't try to cover all of them. Depth over breadth.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Disney comes back to certain themes over and over. Not because they're lazy — but because these themes touch something universal. Let me share a few, and you tell me which ones resonate most with you.
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-title">Belonging & Identity</div>
+        <div class="story-card-theme">Moana · The Lion King · Encanto · Ratatouille</div>
+        <div class="story-card-body">Characters who don't fit where they are, or don't know who they really are — and spend the whole story finding out. Disney returns to this constantly because almost every person watching has felt like they don't quite belong somewhere.</div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-title">Family & Sacrifice</div>
+        <div class="story-card-theme">Coco · Finding Nemo · Encanto · Lilo & Stitch</div>
+        <div class="story-card-body">The love between family members — biological or chosen — and what people are willing to give up for the people they love. These films often hit adults harder than children because adults understand the weight of those choices.</div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-title">Courage Against Fear</div>
+        <div class="story-card-theme">Brave · Frozen · Zootopia · Inside Out</div>
+        <div class="story-card-body">Characters who are terrified — of the world, of themselves, of failing — and have to move forward anyway. Disney doesn't pretend fear doesn't exist. It shows people being afraid and doing the thing anyway. That's the real message.</div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-card-title">Dreams Worth Fighting For</div>
+        <div class="story-card-theme">The Princess and the Frog · Up · Soul · Pinocchio</div>
+        <div class="story-card-body">Characters with a dream so big it costs them everything — and then discovering that the dream was never quite what they thought it was. These are the most complex Disney stories, because they're about growing up.</div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">Choose 1 or 2 and explore</span>
+        <ul>
+          <li>Which of these themes speaks to you most right now — in your life, not just in movies? Why that one?</li>
+          <li>Does your chosen film fit into one of these? Or does it break the pattern somehow?</li>
+          <li>Guests come to Disney carrying these themes in their own lives — a family trying to reconnect, a child building courage, someone grieving. How does knowing that change the way you think about your job there?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- CLOSING -->
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon purple">✧</div>
+        <div class="section-info">
+          <div class="section-title">Closing — Stories Meet the Guest</div>
+          <div class="section-duration">~15 minutes</div>
+        </div>
+      </div>
+
+      <div class="teacher-note">
+        <strong>Teacher note</strong>
+        This closing ties the whole block together — Walt's story, the empire, and now the stories themselves — and connects it all to the real job. The student should leave feeling like they understand something deeper about why Disney matters to the people who visit.
+      </div>
+
+      <div class="conv-block">
+        <div class="conv-speaker teacher">Teacher</div>
+        <div class="conv-text">
+          Here's something that I think is easy to forget when you're working a shift. Every single person who walks through those gates at Disney World has a relationship with these stories. The grandmother who grew up with Snow White. The father who watched The Lion King as a kid and is now watching it with his son. The teenager who found herself in Moana during a really hard year.<br><br>
+          They're not just coming to ride rides. They're coming back to a feeling. And you are part of what creates that feeling — or breaks it.
+        </div>
+      </div>
+
+      <div class="followup-box">
+        <span class="fq-label">End on something real</span>
+        <ul>
+          <li>Have you ever gone back to something — a film, a place, a song — specifically to feel something again? What were you chasing?</li>
+          <li>What do you think a guest needs from a Cast Member to really feel that magic — not just service, but something more?</li>
+          <li>Think about your film. If the person who made that film could see you working at Disney — what do you think they'd want you to bring to that job?</li>
+        </ul>
+      </div>
+
+      <div class="closing-card" style="margin-top:24px;">
+        <p>
+          Leave the student with this before next week:<br><br>
+          <strong>"Next class we're going to explore the parks themselves — not just Walt Disney World, but what each park is trying to make you feel. Before we meet again, I want you to think: if you could design a place where people could walk inside a feeling — what would that place be? What would it look like, sound like, smell like?"</strong><br><br>
+          This imagination exercise opens Class 4 — The Disney Parks — in a very personal and creative way.
+        </p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-label">
+        <div class="section-icon gold">V</div>
+        <div class="section-info">
+          <div class="section-title">Vocabulary That May Come Up</div>
+          <div class="section-duration">Introduce naturally, not as a list</div>
+        </div>
+      </div>
+      <div class="vocab-box">
+        <span class="v-label">Key expressions — use in context during conversation</span>
+        <div class="vocab-grid">
+          <div class="vocab-item"><span class="vocab-word">to resonate</span><span class="vocab-def">when something connects deeply to your feelings</span></div>
+          <div class="vocab-item"><span class="vocab-word">universal</span><span class="vocab-def">true or felt by almost everyone, everywhere</span></div>
+          <div class="vocab-item"><span class="vocab-word">beneath the surface</span><span class="vocab-def">the deeper meaning, not the obvious one</span></div>
+          <div class="vocab-item"><span class="vocab-word">to bypass</span><span class="vocab-def">to go around something, skip a step</span></div>
+          <div class="vocab-item"><span class="vocab-word">identity</span><span class="vocab-def">who you are, your sense of self</span></div>
+          <div class="vocab-item"><span class="vocab-word">sacrifice</span><span class="vocab-def">giving up something valuable for someone or something</span></div>
+          <div class="vocab-item"><span class="vocab-word">to relate to</span><span class="vocab-def">to feel a connection with a character or story</span></div>
+          <div class="vocab-item"><span class="vocab-word">emotional weight</span><span class="vocab-def">how heavy or serious something feels emotionally</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body></html>
